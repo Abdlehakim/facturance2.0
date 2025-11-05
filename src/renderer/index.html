@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' data: blob:;
+        script-src  'self';
+        style-src   'self' 'unsafe-inline';
+        img-src     'self' data: blob: file:;
+        font-src    'self' data:;
+        connect-src 'self';
+        worker-src  'self' blob:;
+      " />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>SoukElMeuble - Gestionnaire de societe</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./SideBarStyles.css" />
+    <link rel="stylesheet" href="./gestionFacture/CreateInvoiceStyles.css" />
+    <link rel="stylesheet" href="./gestionStock/StockStyles.css" />
+    <link rel="stylesheet" href="./gestionClients/ClientStyles.css" />
+    <link rel="stylesheet" href="./allInvoices/InvoiceTable.css" />
+    <link rel="stylesheet" href="./footerStyles.css" />
+    <link rel="modulepreload" href="./gestionFacture/CreateInvoice.js" />
+    <link rel="modulepreload" href="./allInvoices/InvoiceTable.js" />
+    <link rel="modulepreload" href="./gestionClients/Clients.js" />
+  </head>
+  <body>
+    <div id="pdfRoot" aria-hidden="true" style="display:none"></div>
+    <div class="with-sidebar">
+      <aside id="sidebar-root" data-initial="create-facture" aria-label="Navigation laterale"></aside>
+      <div class="app" role="main" aria-live="polite">
+        <div id="panels-root"></div>
+        <footer class="footer muted">
+          <span> <span id="year"></span> SoukElMeuble. Tous droits reserves.</span>
+          <span>Pour Windows  Hors ligne  Export PDF</span>
+        </footer>
+      </div>
+    </div>
+    <noscript>
+      <div class="noscript">Cette application necessite JavaScript pour fonctionner.</div>
+    </noscript>
+    <script src="./helpers.js" defer></script>
+    <script src="./app-state.js" defer></script>
+    <script src="./gestionFacture/app-state-CreateInvoice.js" defer></script>
+    <script src="./gestionFacture/InvoiceSealController.js" defer></script>
+    <script src="./gestionFacture/InvoiceExtrasController.js" defer></script>
+    <script src="./gestionFacture/InvoiceItemsController.js" defer></script>
+    <script src="./gestionFacture/ItemSearchController.js" defer></script>
+    <script src="./gestionFacture/app-bindings-createInvoice.js" defer></script>
+    <script src="./gestionFacture/app-export-createInvoice.js" defer></script>
+    <script src="./pdfView.js" defer></script>
+    <script src="./pdfWH.js" defer></script>
+    <script src="./sidebar.js" defer></script>
+    <script type="module" src="./app-init-sideBar.js"></script>
+    <script type="module" src="./gestionFacture/app-init-CreateInvoice.js"></script>
+    <script src="./app-init.js"></script>
+  </body>
+</html>
